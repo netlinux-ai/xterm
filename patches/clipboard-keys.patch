@@ -1,0 +1,15 @@
+--- a/charproc.c	2026-02-16 18:19:40.000000000 +0000
++++ b/charproc.c	2026-02-21 13:44:21.614959619 +0000
+@@ -14980,6 +14980,12 @@
+          Shift <KeyPress> Insert:insert-selection(SELECT, CUT_BUFFER0) \n\
+ "
+ 	),
++	DATA("clipboard-keys",
++"\
++          Ctrl Shift <Key>C:copy-selection(CLIPBOARD) \n\
++          Ctrl Shift <Key>V:insert-selection(CLIPBOARD) \n\
++"
++	),
+ #if OPT_MAXIMIZE
+ 	DATA("fullscreen",
+ "\
