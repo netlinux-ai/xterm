@@ -1,0 +1,23 @@
+--- a/charproc.c	2026-02-16 18:19:40.000000000 +0000
++++ charproc.c	2026-02-21 15:16:15.993590222 +0000
+@@ -273,6 +273,7 @@
+     { "set-marginbell",		HandleMarginBell },
+     { "set-old-function-keys",	HandleOldFunctionKeys },
+     { "set-pop-on-bell",	HandleSetPopOnBell },
++    { "set-monochrome",		HandleMonochrome },
+     { "set-reverse-video",	HandleReverseVideo },
+     { "set-reversewrap",	HandleReverseWrap },
+     { "set-scroll-on-key",	HandleScrollKey },
+@@ -14980,6 +14981,12 @@
+          Shift <KeyPress> Insert:insert-selection(SELECT, CUT_BUFFER0) \n\
+ "
+ 	),
++	DATA("clipboard-keys",
++"\
++          Ctrl Shift <Key>C:copy-selection(CLIPBOARD) \n\
++          Ctrl Shift <Key>V:insert-selection(CLIPBOARD) \n\
++"
++	),
+ #if OPT_MAXIMIZE
+ 	DATA("fullscreen",
+ "\

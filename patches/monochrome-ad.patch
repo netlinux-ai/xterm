@@ -1,0 +1,10 @@
+--- a/XTerm.ad	2021-02-03 01:02:03.000000000 +0000
++++ XTerm.ad	2026-02-21 15:16:22.128501865 +0000
+@@ -78,6 +78,7 @@
+ *vtMenu*scrollbar*Label:  Enable Scrollbar
+ *vtMenu*jumpscroll*Label:  Enable Jump Scroll
+ *vtMenu*reversevideo*Label:  Enable Reverse Video
++*vtMenu*monochrome*Label:  Enable Monochrome
+ *vtMenu*autowrap*Label:  Enable Auto Wraparound
+ *vtMenu*reversewrap*Label:  Enable Reverse Wraparound
+ *vtMenu*autolinefeed*Label:  Enable Auto Linefeed

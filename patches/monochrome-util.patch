@@ -1,0 +1,22 @@
+--- a/util.c	2026-02-16 22:05:47.000000000 +0000
++++ util.c	2026-02-21 15:16:42.162213263 +0000
+@@ -5293,6 +5293,9 @@
+ {
+     Pixel result = T_COLOR(TScreenOf(xw), TEXT_BG);
+ 
++    if (xw->misc.monochrome)
++	return result;
++
+ #if OPT_ISO_COLORS
+     if (color >= 0) {
+ 	if_OPT_DIRECT_COLOR2_else(TScreenOf(xw), (attr_flags & ATR_DIRECT_BG), {
+@@ -5351,6 +5354,9 @@
+ {
+     Pixel result = T_COLOR(TScreenOf(xw), TEXT_FG);
+ 
++    if (xw->misc.monochrome)
++	return result;
++
+ #if OPT_ISO_COLORS
+     if_OPT_DIRECT_COLOR2_else(TScreenOf(xw), (attr_flags & ATR_DIRECT_FG), {
+ 	result = (Pixel) color;

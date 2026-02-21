@@ -1,0 +1,10 @@
+--- a/ptyx.h	2026-02-16 18:30:52.000000000 +0000
++++ ptyx.h	2026-02-21 15:15:13.062495983 +0000
+@@ -3447,6 +3447,7 @@
+ #endif
+     Boolean color_inner_border;
+     Boolean login_shell;
++    Boolean monochrome;		/* ignore SGR colors */
+     Boolean re_verse;
+     Boolean re_verse0;		/* initial value of "-rv" */
+     Boolean resizeByPixel;

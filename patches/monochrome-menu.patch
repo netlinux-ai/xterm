@@ -1,0 +1,70 @@
+--- a/menu.c	2026-02-16 18:16:20.000000000 +0000
++++ menu.c	2026-02-21 15:22:52.228965647 +0000
+@@ -142,6 +142,7 @@
+ static void do_print           PROTO_XT_CALLBACK_ARGS;
+ static void do_print_redir     PROTO_XT_CALLBACK_ARGS;
+ static void do_redraw          PROTO_XT_CALLBACK_ARGS;
++static void do_monochrome      PROTO_XT_CALLBACK_ARGS;
+ static void do_reversevideo    PROTO_XT_CALLBACK_ARGS;
+ static void do_reversewrap     PROTO_XT_CALLBACK_ARGS;
+ static void do_scrollbar       PROTO_XT_CALLBACK_ARGS;
+@@ -338,6 +339,7 @@
+     { "scrollbar",	do_scrollbar,	NULL },
+     { "jumpscroll",	do_jumpscroll,	NULL },
+     { "reversevideo",	do_reversevideo, NULL },
++    { "monochrome",	do_monochrome,	NULL },
+     { "autowrap",	do_autowrap,	NULL },
+     { "reversewrap",	do_reversewrap, NULL },
+     { "autolinefeed",	do_autolinefeed, NULL },
+@@ -1443,6 +1445,18 @@
+ }
+ 
+ static void
++do_monochrome(Widget gw GCC_UNUSED,
++	      XtPointer closure GCC_UNUSED,
++	      XtPointer data GCC_UNUSED)
++{
++    term->misc.monochrome = (Boolean) !term->misc.monochrome;
++    update_monochrome();
++    if (XtIsRealized((Widget) term)) {
++	xtermRepaint(term);
++    }
++}
++
++static void
+ do_reversevideo(Widget gw GCC_UNUSED,
+ 		XtPointer closure GCC_UNUSED,
+ 		XtPointer data GCC_UNUSED)
+@@ -2518,6 +2532,16 @@
+ }
+ 
+ void
++HandleMonochrome(Widget w,
++		 XEvent *event GCC_UNUSED,
++		 String *params,
++		 Cardinal *param_count)
++{
++    handle_vt_toggle(do_monochrome, term->misc.monochrome,
++		     params, *param_count, w);
++}
++
++void
+ HandleReverseVideo(Widget w,
+ 		   XEvent *event GCC_UNUSED,
+ 		   String *params,
+@@ -3541,6 +3565,15 @@
+ }
+ 
+ void
++update_monochrome(void)
++{
++    UpdateCheckbox("update_monochrome",
++		   vtMenuEntries,
++		   vtMenu_monochrome,
++		   (term->misc.monochrome));
++}
++
++void
+ update_autowrap(void)
+ {
+     DisableIfVT52(vtMenuEntries,

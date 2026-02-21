@@ -1,0 +1,26 @@
+--- a/menu.h	2025-06-23 21:23:21.000000000 +0100
++++ menu.h	2026-02-21 15:15:31.304233542 +0000
+@@ -97,6 +97,7 @@
+ extern void HandlePrintScreen      PROTO_XT_ACTIONS_ARGS;
+ extern void HandleRedraw           PROTO_XT_ACTIONS_ARGS;
+ extern void HandleRenderFont       PROTO_XT_ACTIONS_ARGS;
++extern void HandleMonochrome        PROTO_XT_ACTIONS_ARGS;
+ extern void HandleReverseVideo     PROTO_XT_ACTIONS_ARGS;
+ extern void HandleReverseWrap      PROTO_XT_ACTIONS_ARGS;
+ extern void HandleScoFunctionKeys  PROTO_XT_ACTIONS_ARGS;
+@@ -214,6 +215,7 @@
+     vtMenu_scrollbar,
+     vtMenu_jumpscroll,
+     vtMenu_reversevideo,
++    vtMenu_monochrome,
+     vtMenu_autowrap,
+     vtMenu_reversewrap,
+     vtMenu_autolinefeed,
+@@ -430,6 +432,7 @@
+ extern void update_scrollbar(void);
+ extern void update_jumpscroll(void);
+ extern void update_reversevideo(void);
++extern void update_monochrome(void);
+ extern void update_autowrap(void);
+ extern void update_reversewrap(void);
+ extern void update_autolinefeed(void);
